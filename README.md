@@ -1,45 +1,49 @@
-# Tugas-Pertemuan-11
+# Tugas Pertemuan 11 — Aplikasi CRUD Data Barang (PHP & MySQL)
 
-Pengertian CRUD
+Aplikasi web **CRUD (*Create, Read, Update, Delete*)** sederhana menggunakan **PHP natif (`mysqli`)** dan **MySQL** untuk mengelola daftar barang beserta fitur unggah gambar produk.
 
-  Create, Read, Update, dan Delete (CRUD) adalah kerangka kerja fundamental untuk manajemen data dalam aplikasi. Keempat operasi dasar ini mencakup semua proses manipulasi data dalam database, menjadikannya elemen esensial bagi developer.
+## Fitur Utama
 
-Kebutuhan akan sistem CRUD muncul dari kebutuhan akan manajemen data yang terstruktur dan sistematis. CRUD membantu merapikan proses dalam relasi bisnis, akademik, hingga administratif yang melibatkan data besar dan kompleks.
+- **Read (`index.php`):** Menampilkan seluruh daftar barang (gambar, nama barang, kategori, harga beli, harga jual, dan stok) dalam tabel HTML bergaya responsif sederhana.
+- **Create (`tambah.php`):** Menambahkan data barang baru lengkap dengan pilihan kategori (`Komputer`, `Elektronik`, `Hand Phone`) dan unggah file gambar ke folder `gambar/`.
+- **Update (`ubah.php`):** Memperbarui informasi barang yang sudah ada berdasarkan `id_Barang`, termasuk opsi mengganti gambar.
+- **Delete (`delet.php`):** Menghapus data barang dari database berdasarkan parameter `id` dan mengarahkan kembali ke `index.php`.
 
-Pengimplementasian CRUD bisa sangat membantu dalam bidang seperti manajemen konten, pelacakan penjualan, dan sistem kearsipan digital.
+## Struktur Repositori
 
-CRUD paling tepat digunakan dalam beberapa kondisi spesifik, misalnya:
+```text
+.
+├── index.php                                 # Halaman utama daftar data barang (Read)
+├── tambah.php                                # Formulir & proses tambah barang (Create)
+├── ubah.php                                  # Formulir & proses ubah barang (Update)
+├── delet.php                                 # Proses hapus barang (Delete)
+├── konek.php                                 # Konfigurasi koneksi MySQL (database: latihan1)
+├── gambar/                                   # Direktori penyimpanan gambar barang
+├── README.md                                 # Ringkasan proyek & panduan instalasi
+├── .gitignore                                # Daftar pengecualian file lokal/rahasia
+└── docs/
+    └── DOKUMENTASI_CRUD_DAN_DATABASE.md      # Skema SQL tabel data_barang, alur CRUD, & catatan teknis
+```
 
-Saat mengembangkan aplikasi atau sistem yang memerlukan pemrosesan dan manipulasi data besar secara terstruktur.
-Saat memastikan integritas data dalam aplikasi penting.
-Saat memerlukan sistem pemeliharaan data yang efisien.
+## Prasyarat
 
-Cara Kerja CRUD
+- **PHP 7.4+** atau **PHP 8.x** dengan ekstensi `mysqli` aktif.
+- **MySQL / MariaDB** (misalnya melalui XAMPP atau Laragon).
 
-  Pada kinerjanya, CRUD biasanya mengacu pada beberapa persyaratan yang telah ditetapkan pada sistem sebuah website atau aplikasi. Agar lebih mudah untuk dipahami, Dewaweb akan memberikan sebuah contoh skenario website media sosial dengan asumsi bahwa pengguna dapat:
+## Cara Instalasi & Menjalankan Secara Lokal
 
-Membuat akun
-Login ke akun yang sudah dibuat
-Mengubah data diri
-Menghapus informasi pribadi
-Ketika pengguna mendaftarkan diri ke media sosial tersebut, maka server akan membaca hal tersebut sebagai perintah CREATE. Ketika pengguna tersebut login ke akunnya dan mengakses konten, maka server akan menangkapnya sebagai perintah READ.
+1. **Kloning repositori** ke direktori server lokal (`htdocs/` untuk XAMPP atau `www/` untuk Laragon):
+   ```bash
+   git clone https://github.com/Lantip1412/Tugas-Pertemuan-11.git
+   ```
+2. **Buat database & tabel di MySQL:**
+   - Buat database bernama `latihan1`.
+   - Jalankan skema SQL pembuatan tabel `data_barang` yang tersedia di [`docs/DOKUMENTASI_CRUD_DAN_DATABASE.md`](docs/DOKUMENTASI_CRUD_DAN_DATABASE.md).
+3. **Periksa koneksi database:**
+   - Pastikan kredensial di `konek.php` (`$host`, `$username`, `$password`, `$database`) sesuai dengan lingkungan MySQL lokal Anda.
+4. **Jalankan di browser:**
+   - Buka `http://localhost/Tugas-Pertemuan-11/index.php` (atau jalankan `php -S localhost:8000` di folder proyek lalu buka `http://localhost:8000/index.php`).
 
-Apabila pengguna mengubah nama, tanggal lahir, atau informasi lainnya, maka server akan menerima perintah UPDATE. Ketika pengguna menghapus foto profil atau akun, maka server akan menjalankan perintah DELETE.
+## Dokumentasi Lengkap
 
-Fungsi CRUD
-
-  Fungsi CRUD terfokus pada pengelolaan data pada sistem database, menjadikannya vital bagi setiap aplikasi atau sistem yang bergantung pada informasi. Berikut ini pembahasan masing-masing fungsi dari Create, Read, Update, dan Delete:
-
-Create
-Fungsi utama dari Create adalah menambah data baru ke dalam sistem. Hal ini memungkinkan informasi-informasi baru masuk dan tercatat dalam database. Menjaga sistem data tetap terbuka dan berkembang adalah salah satu manfaat utama dari fungsi ini.
-
-Read
-Read berfungsi untuk mengakses dan menampilkan data. Fungsi ini penting untuk memastikan bahwa informasi dapat diakses tanpa mengubahnya, memberikan pengguna kekuatan untuk mengambil data sesuai kebutuhan. Fungsi ini biasanya digunakan untuk meninjau informasi.
-
-Update
-Memodifikasi data yang ada adalah alat vital yang diberikan oleh fungsi Update. Memastikan data tetap akurat, konsisten, dan sesuai dengan skenario terkini adalah aspek yang ditangani oleh fungsi ini. Pentingnya fungsi ini terletak pada memastikan data relevan tetap akurat.
-
-Delete
-Menghapus data yang sudah tidak diperlukan merupakan bagian dari fungsi Delete. Menjaga agar tidak ada data usang atau tak terpakai yang bisa mengganggu efisiensi dan organisasi sistem adalah tujuan dari fungsi ini. Fungsi ini mendukung efisiensi dan kebaruan data database.
-
-
+Lihat [`docs/DOKUMENTASI_CRUD_DAN_DATABASE.md`](docs/DOKUMENTASI_CRUD_DAN_DATABASE.md) untuk skema SQL `data_barang`, penjelasan konsep CRUD, rincian tiap file PHP, serta catatan perbaikan keamanan & bug yang direkomendasikan.
