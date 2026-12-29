@@ -1,4 +1,4 @@
-# Dokumentasi CRUD, Skema Database, & Catatan Teknis — Tugas Pertemuan 11
+# Dokumentasi CRUD, Skema Database, & Catatan Teknis — PHP CRUD Data Barang
 
 Dokumen ini menjelaskan konsep dasar CRUD yang diimplementasikan, struktur database MySQL yang diperlukan, serta daftar catatan teknis untuk pengembangan lebih lanjut.
 

@@ -1,4 +1,4 @@
-# Tugas Pertemuan 11 — Aplikasi CRUD Data Barang (PHP & MySQL)
+# PHP CRUD Data Barang (PHP & MySQL)
 
 Aplikasi web **CRUD (*Create, Read, Update, Delete*)** sederhana menggunakan **PHP natif (`mysqli`)** dan **MySQL** untuk mengelola daftar barang beserta fitur unggah gambar produk.
 
@@ -34,7 +34,7 @@ Aplikasi web **CRUD (*Create, Read, Update, Delete*)** sederhana menggunakan **P
 
 1. **Kloning repositori** ke direktori server lokal (`htdocs/` untuk XAMPP atau `www/` untuk Laragon):
    ```bash
-   git clone https://github.com/Lantip1412/Tugas-Pertemuan-11.git
+   git clone https://github.com/Lantip1412/php-crud-data-barang.git
    ```
 2. **Buat database & tabel di MySQL:**
    - Buat database bernama `latihan1`.
@@ -42,7 +42,7 @@ Aplikasi web **CRUD (*Create, Read, Update, Delete*)** sederhana menggunakan **P
 3. **Periksa koneksi database:**
    - Pastikan kredensial di `konek.php` (`$host`, `$username`, `$password`, `$database`) sesuai dengan lingkungan MySQL lokal Anda.
 4. **Jalankan di browser:**
-   - Buka `http://localhost/Tugas-Pertemuan-11/index.php` (atau jalankan `php -S localhost:8000` di folder proyek lalu buka `http://localhost:8000/index.php`).
+   - Buka `http://localhost/php-crud-data-barang/index.php` (atau jalankan `php -S localhost:8000` di folder proyek lalu buka `http://localhost:8000/index.php`).
 
 ## Dokumentasi Lengkap
 
